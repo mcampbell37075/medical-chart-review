@@ -42,3 +42,13 @@ Accepted defaults
 4. Show a synthetic patient summary, encounter details, and a clinical note.
 5. Persist decisions in a local JSON document store. Include API tests and a
    browser test that runs through chart approval.
+
+Dark theme prompt
+-----------------
+
+In the feature/dark-theme branch, update the code for the following.
+
+As a medical chart reviewer
+I want to be able to use a button to toggle between light and dark mode
+so that I can adjust the look and feel to suit my lighting
+and to reduce strain on my eyes

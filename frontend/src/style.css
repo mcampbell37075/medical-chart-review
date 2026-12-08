@@ -99,3 +99,101 @@ progress::-moz-progress-bar{background:#438b71}
 @media(max-width:1140px){.workspace{grid-template-columns:290px minmax(0,1fr)}.chart{padding:23px 20px}.queue-head{padding-inline:15px}.card{padding:14px}.review-grid{gap:12px}}
 @media(max-width:875px){.review-grid{grid-template-columns:1fr}.chart-heading .status{margin-left:0}.chart-heading{flex-wrap:wrap}}
 @media(max-width:640px){.topbar{padding:0 13px;height:58px}.brand{font-size:16px}.account>div,.account-divider{display:none}.workspace{display:block}.queue{border-right:0;border-bottom:1px solid var(--line)}.queue-head{padding:13px}.filters{margin-top:10px;justify-content:flex-start}.queue-list{display:flex;overflow-x:auto;gap:7px}.queue-row{flex:0 0 190px;border:1px solid var(--line);margin:0}.queue-footer{padding:7px 13px}.chart{padding:17px 12px}.identity h2{font-size:23px}.chart-heading{margin:14px 0}.approval{flex-wrap:wrap}.approval-copy{flex:1}.primary{margin-left:46px}}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid #769589;
+  border-radius: 6px;
+  background: transparent;
+  color: #f0faf5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.theme-toggle:hover { background: #326353; }
+.theme-toggle[aria-pressed=true] { background: #a8dfc4; color: #142d22; }
+.theme-toggle:focus-visible { outline-color: #a9e6cc; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e2ece7;
+  background: #101916;
+  --white: #192620;
+  --line: #35483f;
+  --muted: #adc0b5;
+  --dark-raised: #22332b;
+  --dark-hover: #2a4136;
+  --dark-accent: #a8dfc4;
+}
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] input:focus-visible { outline-color: var(--dark-accent); }
+[data-theme="dark"] .topbar { background: #132320; }
+[data-theme="dark"] h1 { color: inherit; }
+[data-theme="dark"] .queue-title,
+[data-theme="dark"] .breadcrumb b,
+[data-theme="dark"] .note div,
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .progress-info strong { color: var(--dark-accent); }
+[data-theme="dark"] .queue-row,
+[data-theme="dark"] .card,
+[data-theme="dark"] .approval,
+[data-theme="dark"] .picker,
+[data-theme="dark"] .lookup-results button { background: var(--white); }
+[data-theme="dark"] .queue-row { border-bottom-color: var(--line); }
+[data-theme="dark"] .queue-row:hover,
+[data-theme="dark"] .filters button:hover,
+[data-theme="dark"] .actions button:hover,
+[data-theme="dark"] .lookup-results button:hover { background: var(--dark-hover); }
+[data-theme="dark"] .queue-row.selected {
+  background: #223c32;
+  border-color: #537b69;
+  box-shadow: inset 3px 0 #79c7a5;
+}
+[data-theme="dark"] .filters button[aria-pressed=true] {
+  color: var(--dark-accent);
+  background: var(--dark-hover);
+  border-color: #537b69;
+}
+[data-theme="dark"] .status { background: #33413b; color: #d3dfd9; }
+[data-theme="dark"] .status.in_review { background: #233a56; color: #b9d7ff; }
+[data-theme="dark"] .status.approved,
+[data-theme="dark"] .remaining,
+[data-theme="dark"] .patient,
+[data-theme="dark"] .section-icon { background: #253f34; color: var(--dark-accent); }
+[data-theme="dark"] .flags { color: #f1c378; }
+[data-theme="dark"] .note,
+[data-theme="dark"] .code-item { background: var(--dark-raised); border-color: var(--line); }
+[data-theme="dark"] .note p,
+[data-theme="dark"] .code-item p,
+[data-theme="dark"] .lookup-results button { color: #c9dbd1; }
+[data-theme="dark"] .code-item.suspect {
+  background: #352b1d;
+  border-color: #665238;
+  border-left-color: #daa75b;
+}
+[data-theme="dark"] .tag { background: #523d21; color: #f5d094; }
+[data-theme="dark"] .tag.resolved { background: #253f34; color: var(--dark-accent); }
+[data-theme="dark"] .replacement,
+[data-theme="dark"] .notice { color: var(--dark-accent); }
+[data-theme="dark"] progress { background: #34473e; }
+[data-theme="dark"] progress::-webkit-progress-bar { background: #34473e; }
+[data-theme="dark"] progress::-webkit-progress-value { background: #79c7a5; }
+[data-theme="dark"] progress::-moz-progress-bar { background: #79c7a5; }
+[data-theme="dark"] .actions button,
+[data-theme="dark"] .error button {
+  background: var(--dark-raised);
+  border-color: #52675d;
+  color: #d4e5dc;
+}
+[data-theme="dark"] .search { border-color: #52675d; color: #d4e5dc; }
+[data-theme="dark"] .lookup-results button { border-bottom-color: var(--line); }
+[data-theme="dark"] .primary { background: #a8dfc4; border-color: #a8dfc4; color: #142d22; }
+[data-theme="dark"] .primary:disabled { background: #304239; border-color: #465a50; color: #b4c7bd; }
+[data-theme="dark"] .error { background: #462a2b; color: #ffd3d3; }
+
+@media (max-width: 640px) {
+  .theme-toggle { padding: 7px; }
+  .theme-toggle span { display: none; }
+}

@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Activity, ArrowRight, Check, ChevronRight, CircleAlert, ClipboardList, FileText, FlaskConical, Search, ShieldCheck, UserRound, X } from 'lucide-react';
+import { Activity, ArrowRight, Check, ChevronRight, CircleAlert, ClipboardList, FileText, FlaskConical, Moon, Search, ShieldCheck, UserRound, X } from 'lucide-react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+
+type Theme = 'light' | 'dark';
+const themeStorageKey = 'chart-review-theme';
+
+function readTheme(): Theme {
+  try {
+    return localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
 
 type Status = 'pending' | 'in_review' | 'approved';
 type Action = 'confirm' | 'replace' | 'remove';
@@ -46,6 +57,7 @@ function ReplacementPicker({ item, lookup, close, save, busy }: {
 }
 
 function App() {
+  const [theme, setTheme] = useState<Theme>(readTheme);
   const [charts, setCharts] = useState<Chart[]>([]);
   const [lookup, setLookup] = useState<Lookup[]>([]);
   const [selected, setSelected] = useState('');
@@ -70,6 +82,15 @@ function App() {
   }
 
   useEffect(load, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#132320' : '#193832');
+    try {
+      localStorage.setItem(themeStorageKey, theme);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  }, [theme]);
   const visible = charts.filter(chart => filter === 'all' || chart.status === filter);
   const chart = visible.find(chart => chart.id === selected) ?? visible[0];
   const suspects = chart?.codes.filter(item => item.suspect) ?? [];
@@ -105,7 +126,12 @@ function App() {
   return <>
     <header className="topbar">
       <div className="brand"><span className="brand-icon"><Activity size={22} /></span><span>Chart Review</span></div>
-      <div className="account"><span className="demo"><FlaskConical size={14} /> Synthetic data</span><span className="account-divider" /><span className="avatar reviewer">AM</span><div><strong>Alex Morgan</strong><small>Chart reviewer</small></div></div>
+      <div className="account">
+        <button type="button" className="theme-toggle" aria-label="Dark mode" aria-pressed={theme === 'dark'} onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}>
+          <Moon size={16} aria-hidden="true" />
+          <span>Dark mode</span>
+        </button>
+        <span className="demo"><FlaskConical size={14} /> Synthetic data</span><span className="account-divider" /><span className="avatar reviewer">AM</span><div><strong>Alex Morgan</strong><small>Chart reviewer</small></div></div>
     </header>
     <main className="workspace">
       <aside className="queue" aria-label="Chart queue">

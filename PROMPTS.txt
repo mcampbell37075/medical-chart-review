@@ -1,0 +1,44 @@
+Chart Review prompt log
+
+Original prompt
+---------------
+
+I want to prototype a small clinical application for reviewing and approving medical charts. Below are 3 user stories to help frame up the requirements.
+
+As a chart reviewer
+I want to view medical charts
+so that I can validate or correct suspect ICD-10 codes
+
+As a chart reviewer
+I want suspect ICD-10 codes on a medical chart highlighted
+so that I can validate or correct suspect ICD-10 code
+
+As a chart reviewer
+I want to view my queue of medical charts
+so that I know the workload ahead of me
+
+The tech stack should be React/Typescript on the front end. Python/FastAPI middle tier. Backend should mimic a NoSQL solution with synthetic data. There should also be a test harness to run to perform automated testing of the application.
+
+What questions do you have before proceedinng?
+
+Follow-up prompt
+----------------
+
+1. Yes to both.
+2. Yes, a lookup. Reduce manual entry where possible.
+3. Yes, only one reviewer with different statuses in the queue
+4. Agreed. Again, this is a simple prototype. It does not need to simulate an entire medical chart.
+
+So, yes, use defaults.
+
+Accepted defaults
+-----------------
+
+1. Confirm, replace, or remove each suspect code. Resolve every suspect code
+   before approval. Approved charts remain visible and read-only.
+2. Select replacements from a curated ICD-10-CM lookup. The reviewer decides
+   whether the chart evidence supports the code.
+3. Use one simulated reviewer with Pending, In Review, and Approved filters.
+4. Show a synthetic patient summary, encounter details, and a clinical note.
+5. Persist decisions in a local JSON document store. Include API tests and a
+   browser test that runs through chart approval.

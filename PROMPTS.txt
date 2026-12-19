@@ -1,54 +1,67 @@
-Chart Review prompt log
+Medical Chart Review App Requirements
 
-Original prompt
----------------
+Chart reviewer
+--------------
 
-I want to prototype a small clinical application for reviewing and approving medical charts. Below are 3 user stories to help frame up the requirements.
+CR-01
+As a chart reviewer,
+I want to view my queue and filter charts by Pending, In Review, or Approved,
+so that I can see my workload and find charts at each stage.
 
-As a chart reviewer
-I want to view medical charts
-so that I can validate or correct suspect ICD-10 codes
+CR-02
+As a chart reviewer,
+I want to view a patient summary, encounter details, and a clinical note,
+so that I can evaluate the documented evidence for suspect ICD-10-CM codes.
 
-As a chart reviewer
-I want suspect ICD-10 codes on a medical chart highlighted
-so that I can validate or correct suspect ICD-10 code
+CR-03
+As a chart reviewer,
+I want suspect ICD-10-CM codes highlighted on the chart,
+so that I can quickly identify which codes need validation or correction.
 
-As a chart reviewer
-I want to view my queue of medical charts
-so that I know the workload ahead of me
+CR-04
+As a chart reviewer,
+I want to confirm, replace, or remove each suspect code,
+so that the final decisions reflect the evidence documented in the chart.
 
-The tech stack should be React/Typescript on the front end. Python/FastAPI middle tier. Backend should mimic a NoSQL solution with synthetic data. There should also be a test harness to run to perform automated testing of the application.
+CR-05
+As a chart reviewer,
+I want to search a curated ICD-10-CM lookup by code or description and select a replacement,
+so that I can correct codes with less manual entry.
 
-What questions do you have before proceedinng?
+CR-06
+As a chart reviewer,
+I want to approve a chart once every suspect code has a decision,
+so that I can mark a completed review as approved.
 
-Follow-up prompt
-----------------
+CR-07
+As a chart reviewer,
+I want to reopen approved charts in read-only mode,
+so that I can refer to the completed review later.
 
-1. Yes to both.
-2. Yes, a lookup. Reduce manual entry where possible.
-3. Yes, only one reviewer with different statuses in the queue
-4. Agreed. Again, this is a simple prototype. It does not need to simulate an entire medical chart.
+CR-08
+As a chart reviewer,
+I want a button to toggle between light and dark mode,
+so that I can adjust the display to my lighting and reduce eye strain.
 
-So, yes, use defaults.
+Medical chart review app
+------------------------
 
-Accepted defaults
------------------
+APP-01
+As the medical chart review app,
+I need to support one simulated reviewer and use abbreviated synthetic charts,
+so that the prototype can demonstrate the review workflow using fictional cases.
 
-1. Confirm, replace, or remove each suspect code. Resolve every suspect code
-   before approval. Approved charts remain visible and read-only.
-2. Select replacements from a curated ICD-10-CM lookup. The reviewer decides
-   whether the chart evidence supports the code.
-3. Use one simulated reviewer with Pending, In Review, and Approved filters.
-4. Show a synthetic patient summary, encounter details, and a clinical note.
-5. Persist decisions in a local JSON document store. Include API tests and a
-   browser test that runs through chart approval.
+APP-02
+As the medical chart review app,
+I need to persist chart statuses and review decisions in a local JSON document store that mimics NoSQL,
+so that saved reviews remain available after the app restarts.
 
-Dark theme prompt
------------------
+APP-03
+As the medical chart review app,
+I need a React and TypeScript frontend served by a Python and FastAPI middle tier,
+so that reviewers can use the interface in a browser and save decisions through an API.
 
-In the feature/dark-theme branch, update the code for the following.
-
-As a medical chart reviewer
-I want to be able to use a button to toggle between light and dark mode
-so that I can adjust the look and feel to suit my lighting
-and to reduce strain on my eyes
+APP-04
+As the medical chart review app,
+I need an automated test harness with API tests and a browser test that covers opening the queue through approving a chart,
+so that changes to the review workflow can be checked repeatably.
